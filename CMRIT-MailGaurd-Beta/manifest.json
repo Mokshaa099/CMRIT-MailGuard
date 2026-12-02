@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "CMRIT MailGuard",
+  "version": "1.0",
+  "description": "Helps CMRIT students identify official and suspicious email senders.",
+  "permissions": [],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+         "detector.js",
+        "content.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "CMRIT MailGuard"
+  }
+  ,
+"web_accessible_resources": [
+  {
+    "resources": ["detector.wasm"],
+    "matches": ["https://mail.google.com/*"]
+  }
+]
+}
