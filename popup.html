@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailGuard</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">🛡️</div>
+            <div>
+                <h1>MailGuard</h1>
+                <p class="subtitle">Your email. Your rules.</p>
+            </div>
+            <span class="status">ACTIVE</span>
+        </header>
+
+        <section class="intro">
+            <h2>Trusted domains</h2>
+            <p>
+                Add the official email domains you trust.
+                MailGuard will identify senders from these domains.
+            </p>
+        </section>
+
+        <section class="domain-section">
+
+            <div class="section-heading">
+                <h3>Approved domains</h3>
+                <span id="domain-count">0</span>
+            </div>
+
+            <div id="domain-list"></div>
+
+            <div id="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>No approved domains yet.</p>
+                <small>Add your institution's domain below.</small>
+            </div>
+
+        </section>
+
+        <section class="add-section">
+            <h3>Add a domain</h3>
+
+            <form id="domain-form">
+                <input
+                    type="text"
+                    id="domain-input"
+                    placeholder="e.g. university.edu"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                >
+
+                <button type="submit">
+                    + Add domain
+                </button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+        
+        <section class="transfer-section">
+            <h3>Domain settings</h3>
+
+            <button type="button" id="export-btn" class="transfer-btn">
+                ↓ Export approved domains
+            </button>
+
+            <button type="button" id="import-btn" class="transfer-btn">
+                ↑ Import approved domains
+            </button>
+
+            <input
+                type="file"
+                id="import-file"
+                accept=".json,application/json"
+                hidden
+            />
+
+        </section>
+
+
+        <footer>
+            <p>🛡️ MailGuard · Email Protection</p>
+            <small>Your settings are saved in this browser.</small>
+        </footer>
+
+    </div>
+
+    <script src="popup.js"></script>
+
+</body>
+</html>
